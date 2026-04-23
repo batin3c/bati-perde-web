@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+import cloudflare from "@astrojs/cloudflare";
+
 export default defineConfig({
   site: 'https://batiperde.com',
+
   i18n: {
     locales: ['tr', 'en'],
     defaultLocale: 'tr',
@@ -11,7 +14,10 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
+
   vite: {
     plugins: [tailwindcss()],
   },
+
+  adapter: cloudflare()
 });
