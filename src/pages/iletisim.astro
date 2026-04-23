@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<Layout title={t('contact.page.title')}>
+  <section class="px-6 md:px-12 pt-28 md:pt-40 pb-20">
+    <p class="eyebrow text-neutral-500 mb-4">{t('brand')}</p>
+    <h1 class="font-display font-light text-[clamp(3rem,9vw,8rem)] leading-[0.95] tracking-[-0.01em]">
+      {t('contact.page.title')}
+    </h1>
+    <p class="mt-6 max-w-xl text-[15px] text-neutral-600 font-light">{t('contact.page.sub')}</p>
+  </section>
+
+  <ContactBlock />
+</Layout>

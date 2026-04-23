@@ -1,0 +1,73 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// TODO: replace these placeholders with your real contact info
+const address = 'Adres satırı 1\nŞehir / İlçe, Türkiye';
+const info = {
+  phone: '+90 (000) 000 00 00',
+  phoneHref: 'tel:+900000000000',
+  email: 'info@batiperde.com',
+  emailHref: 'mailto:info@batiperde.com',
+  address,
+  addressHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.replace(/\n/g, ', '))}`,
+  instagram: '@batiperde',
+  instagramHref: 'https://instagram.com/batiperde',
+  whatsappHref: 'https://wa.me/900000000000',
+};
+---
+
+<section class="relative bg-neutral-950 text-white px-6 md:px-12 py-24 md:py-32">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+    <div class="md:col-span-5 fade-up">
+      <p class="eyebrow text-neutral-400 mb-4">{t('contact.eyebrow')}</p>
+      <h2 class="font-display font-light text-[clamp(2.5rem,6vw,5rem)] leading-[1] tracking-[-0.01em]">
+        {t('contact.title')}
+      </h2>
+    </div>
+
+    <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-10 fade-up">
+      <div>
+        <p class="eyebrow text-neutral-400 mb-3">{t('contact.phone')}</p>
+        <a href={info.phoneHref} class="text-lg font-light link-underline">{info.phone}</a>
+      </div>
+      <div>
+        <p class="eyebrow text-neutral-400 mb-3">{t('contact.email')}</p>
+        <a href={info.emailHref} class="text-lg font-light link-underline">{info.email}</a>
+      </div>
+      <div>
+        <p class="eyebrow text-neutral-400 mb-3">{t('contact.address')}</p>
+        <a
+          href={info.addressHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-lg font-light leading-snug whitespace-pre-line link-underline inline-block"
+        >{info.address}</a>
+      </div>
+      <div>
+        <p class="eyebrow text-neutral-400 mb-3">{t('contact.hours')}</p>
+        <p class="text-lg font-light">{t('contact.hours.value')}</p>
+      </div>
+      <div class="sm:col-span-2">
+        <p class="eyebrow text-neutral-400 mb-3">{t('contact.social')}</p>
+        <div class="flex gap-6 text-lg font-light">
+          <a href={info.instagramHref} target="_blank" rel="noopener noreferrer" class="link-underline">Instagram</a>
+          <a href={info.whatsappHref} target="_blank" rel="noopener noreferrer" class="link-underline">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="sm:col-span-2 pt-6">
+        <a
+          href={info.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block border border-white/80 px-8 py-4 text-[11px] tracking-[0.14em] uppercase hover:bg-white hover:text-neutral-900 transition-colors duration-500"
+        >
+          {t('contact.cta')} →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import { getLangFromUrl, useTranslations, useRoutes } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const r = useRoutes(lang);
+const title = t('editorial.title').split('\n');
+---
+
+<section class="relative w-full bg-[var(--color-stone-soft)]">
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    <div class="relative order-2 md:order-1 aspect-[4/5] md:aspect-auto md:min-h-[90vh] overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=2000&q=80"
+        alt=""
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+    </div>
+    <div class="order-1 md:order-2 flex items-center px-6 md:px-16 py-24 md:py-0">
+      <div class="max-w-lg fade-up">
+        <p class="eyebrow text-neutral-500 mb-6">{t('editorial.kicker')}</p>
+        <h2 class="font-display font-light italic text-[clamp(2.5rem,6vw,5rem)] leading-[1] tracking-[-0.01em] mb-10 whitespace-pre-line">
+          {title.map((line) => <span class="block not-italic first:italic">{line}</span>)}
+        </h2>
+        <p class="text-[15px] leading-relaxed text-neutral-700 mb-10 font-light">{t('editorial.body')}</p>
+        <a href={r.about} class="inline-block text-[11px] tracking-[0.14em] uppercase border-b border-neutral-900 pb-1 hover:opacity-60 transition-opacity">
+          {t('editorial.cta')} →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

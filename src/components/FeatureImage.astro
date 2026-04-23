@@ -1,0 +1,63 @@
+---
+import { getLangFromUrl, useTranslations, useRoutes } from '../i18n/utils';
+
+interface Props {
+  src: string;
+  kicker?: string;
+  title: string;
+  cta?: string;
+  href?: string;
+  align?: 'left' | 'right' | 'center';
+  theme?: 'light' | 'dark';
+}
+
+const {
+  src,
+  kicker,
+  title,
+  cta,
+  href,
+  align = 'left',
+  theme = 'light',
+} = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const r = useRoutes(lang);
+const resolvedHref = href ?? r.products;
+const textColor = theme === 'light' ? 'text-white' : 'text-neutral-900';
+const borderColor = theme === 'light' ? 'border-white/90' : 'border-neutral-900';
+const hoverColor = theme === 'light' ? 'hover:bg-white hover:text-neutral-900' : 'hover:bg-neutral-900 hover:text-white';
+const alignClass = align === 'right'
+  ? 'items-end text-right'
+  : align === 'center'
+    ? 'items-center text-center'
+    : 'items-start text-left';
+---
+
+<section class="relative w-full h-[88vh] md:h-[100vh] overflow-hidden">
+  <img
+    src={src}
+    alt=""
+    loading="lazy"
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+  {theme === 'light' && (
+    <div class="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/25"></div>
+  )}
+
+  <div class={`relative z-10 h-full flex flex-col justify-end ${alignClass} px-6 md:px-12 pb-16 md:pb-20 ${textColor}`}>
+    {kicker && <p class="eyebrow mb-5 opacity-90">{kicker}</p>}
+    <h2 class="font-display font-normal leading-[0.95] text-[clamp(2.5rem,8vw,8rem)] tracking-[-0.01em] max-w-4xl">
+      {title}
+    </h2>
+    {cta && (
+      <a
+        href={resolvedHref}
+        class={`mt-8 inline-block border ${borderColor} px-7 py-3 text-[11px] tracking-[0.14em] uppercase ${hoverColor} transition-colors duration-500`}
+      >
+        {cta}
+      </a>
+    )}
+  </div>
+</section>

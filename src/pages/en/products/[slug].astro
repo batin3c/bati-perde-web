@@ -1,0 +1,23 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CategoryPage from '../../../components/CategoryPage.astro';
+import ContactBlock from '../../../components/ContactBlock.astro';
+import { categories } from '../../../content/categories';
+import { useTranslations } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug.en },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const t = useTranslations('en');
+const name = t(category.nameKey);
+---
+
+<Layout title={`${name} — ${t('products.page.title')}`}>
+  <CategoryPage category={category} />
+  <ContactBlock />
+</Layout>

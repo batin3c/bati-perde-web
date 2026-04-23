@@ -1,0 +1,113 @@
+---
+import type { CategoryContent } from '../content/categories';
+import { categories } from '../content/categories';
+import { getLangFromUrl, useTranslations, useRoutes } from '../i18n/utils';
+
+interface Props {
+  category: CategoryContent;
+}
+
+const { category } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const r = useRoutes(lang);
+
+const related = categories.filter((c) => c.id !== category.id).slice(0, 3);
+const name = t(category.nameKey);
+---
+
+<!-- Hero -->
+<section class="relative w-full h-[88vh] md:h-screen overflow-hidden">
+  <img src={category.hero} alt="" loading="eager" fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/35"></div>
+  <div class="relative z-10 h-full flex flex-col justify-end px-6 md:px-12 pb-16 md:pb-20 text-white">
+    <p class="eyebrow mb-5 opacity-90">{category.kicker[lang]}</p>
+    <h1 class="font-display leading-[0.95] text-[clamp(3rem,10vw,10rem)] tracking-[-0.01em]">
+      {name}
+    </h1>
+    <p class="mt-6 max-w-xl text-[15px] md:text-[16px] leading-relaxed opacity-95">
+      {category.lede[lang]}
+    </p>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="px-6 md:px-12 py-24 md:py-32 grid grid-cols-1 md:grid-cols-12 gap-10">
+  <div class="md:col-span-5 fade-up">
+    <p class="eyebrow text-neutral-500 mb-4">{t('categories.eyebrow')}</p>
+    <h2 class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05]">
+      {category.lede[lang]}
+    </h2>
+  </div>
+  <div class="md:col-span-7 fade-up space-y-6 text-[16px] leading-[1.8] text-neutral-700">
+    <p>{category.body[lang]}</p>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 px-2 md:px-4">
+  {category.gallery.map((src) => (
+    <div class="relative overflow-hidden bg-neutral-100 aspect-[3/4] fade-up">
+      <img src={src} alt="" loading="lazy"
+        class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04]" />
+    </div>
+  ))}
+</section>
+
+<!-- Fabrics / options -->
+<section class="px-6 md:px-12 py-24 md:py-32">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+    <div class="md:col-span-4 fade-up">
+      <p class="eyebrow text-neutral-500 mb-4">{t('categories.eyebrow')}</p>
+      <h2 class="font-display text-[clamp(1.8rem,4vw,3rem)] leading-[1.05]">
+        {category.fabricsTitle[lang]}
+      </h2>
+    </div>
+    <ul class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 fade-up divide-y divide-neutral-200 md:divide-y-0">
+      {category.fabrics.map((f, i) => (
+        <li class="flex items-baseline justify-between py-5 md:py-4 md:border-t md:border-neutral-200">
+          <span class="text-[15px]">{f[lang]}</span>
+          <span class="eyebrow text-neutral-400">{String(i + 1).padStart(2, '0')}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="relative w-full h-[60vh] md:h-[75vh] overflow-hidden bg-neutral-950 text-white">
+  <img src={category.gallery[0]} alt="" loading="lazy"
+    class="absolute inset-0 w-full h-full object-cover opacity-60" />
+  <div class="relative z-10 h-full flex flex-col justify-center items-start px-6 md:px-16">
+    <p class="eyebrow mb-5 opacity-80">{t('contact.eyebrow')}</p>
+    <h2 class="font-display text-[clamp(2.2rem,6vw,5rem)] leading-[1.05] max-w-3xl mb-10">
+      {t('contact.title')}
+    </h2>
+    <a href={r.contact}
+      class="inline-block border border-white/90 px-8 py-4 text-[11px] tracking-[0.14em] uppercase hover:bg-white hover:text-neutral-900 transition-colors duration-500">
+      {t('nav.appointment')} →
+    </a>
+  </div>
+</section>
+
+<!-- Related categories -->
+<section class="px-6 md:px-12 py-24 md:py-32">
+  <p class="eyebrow text-neutral-500 mb-10">{lang === 'tr' ? 'Diğer Koleksiyonlar' : 'Other Collections'}</p>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4">
+    {related.map((c) => (
+      <a href={`${r.products}/${c.slug[lang]}`} class="group block fade-up">
+        <div class="relative overflow-hidden bg-neutral-100 aspect-[3/4]">
+          <img src={c.hero} alt={t(c.nameKey)} loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
+        </div>
+        <div class="flex items-center justify-between pt-4">
+          <span class="text-[13px] tracking-[0.1em] uppercase">{t(c.nameKey)}</span>
+          <span class="text-[11px] tracking-[0.14em] uppercase text-neutral-500 group-hover:opacity-60 transition-opacity duration-300">
+            {t('cat.shop')} →
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

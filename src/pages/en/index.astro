@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import FeatureImage from '../../components/FeatureImage.astro';
+import Editorial from '../../components/Editorial.astro';
+import Services from '../../components/Services.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { getLangFromUrl, useTranslations, useRoutes } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const r = useRoutes(lang);
+---
+
+<Layout title="Batı Perde — Curtains, Sheers, Blinds">
+  <Hero />
+  <FeatureImage
+    src="https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=2400&q=80"
+    kicker={t('categories.eyebrow')}
+    title={t('cat.curtains') + ' · ' + t('cat.sheers')}
+    cta={t('cat.shop')}
+    href={r.products}
+    align="left"
+  />
+  <Editorial />
+  <FeatureImage
+    src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=2400&q=80"
+    kicker={t('services.eyebrow')}
+    title={t('services.title')}
+    cta={t('nav.appointment')}
+    href={r.contact}
+    align="right"
+  />
+  <Services />
+  <ContactBlock />
+</Layout>
